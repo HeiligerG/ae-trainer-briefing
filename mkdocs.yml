@@ -1,0 +1,114 @@
+site_name: AE Trainer Briefing
+site_description: Trainer-Material für das AE-Bootcamp – V2-Setup (im Aufbau)
+site_author: Gianluca Barbieri
+repo_url: https://github.com/HeiligerG/ae-trainer-briefing
+edit_uri: edit/bootcamp-v2/docs/
+
+theme:
+  name: material
+  language: de
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Dark Mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Light Mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - toc.follow
+    - toc.integrate
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/HeiligerG/ae-trainer-briefing
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+plugins:
+  - search:
+      lang: de
+
+nav:
+  - Start:
+      - "Trainer-Briefing": index.md
+      - "Verhaltenskodex": code-of-conduct.md
+  - Hinweise:
+      - "Allgemeine Trainer-Hinweise": hinweise.md
+      - "Risiken & Fallbacks": risiken-und-fallbacks.md
+  - Demo:
+      - "Demo-Sensor-Setup": demo-sensor.md
+  - Präsentationen:
+      - praesentationen/index.md
+      - "Tag 1": praesentationen/tag-1.md
+      - "Tag 2": praesentationen/tag-2.md
+      - "Tag 3": praesentationen/tag-3.md
+      - "Tag 4 – Auswahl-Slots": praesentationen/tag-4-kurz/index.md
+      - "Slot 1: Dark Mode": praesentationen/tag-4-kurz/dark-mode.md
+      - "Slot 2: Chart.js": praesentationen/tag-4-kurz/chart-js.md
+      - "Slot 3: Animationen": praesentationen/tag-4-kurz/animationen.md
+      - "Slot 4: Auto-Refresh": praesentationen/tag-4-kurz/auto-refresh.md
+      - "Tag 5 – Demo": praesentationen/tag-5-demo.md
+  - Live-Coding (im Vortrag):
+      - live-coding/index.md
+      - "Tag 1": live-coding/tag-1.md
+      - "Tag 2": live-coding/tag-2.md
+      - "Tag 3": live-coding/tag-3.md
+  - Trainer-Live-Coding (Tag-Ende):
+      - trainer-live-coding/index.md
+      - "Tag 1": trainer-live-coding/tag-1.md
+      - "Tag 2": trainer-live-coding/tag-2.md
+      - "Tag 3": trainer-live-coding/tag-3.md
+      - "Tag 4": trainer-live-coding/tag-4.md
+      - "Tag 5 – Demo": trainer-live-coding/tag-5-demo.md
