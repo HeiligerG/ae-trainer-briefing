@@ -1,25 +1,260 @@
-# Trainer-Live-Coding Tag 1
+# Trainer-Live-Coding-Anweisung Tag 1
 
-> **Stub** – wird in T71 (Phase 7) geschrieben.
+> Folgt [`template.md`](./template.md). **End-of-Day-Session**
+> am Tag 1, Dauer 1 h.
 
-Dauer: 1 h.
+## Einleitung (2 min)
 
-Ziel: Projekt Tag 1 (Dashboard-Grundlayout) wird **exakt**
-vorgeführt. Lernende mit kleineren Abweichungen können ihre
-Lösung angleichen. Lernende ohne Lösung haben den Anschluss.
+**Trainer sagt**:
 
-Geplante Schritte:
+> "Heute zeigen wir die Lösung für Tag 1 – das Dashboard mit
+> zwei Karten, einer Verlaufsliste, und einem CSS-Layout, das
+> auf Desktop und Mobile gut aussieht. Ich baue das zusammen
+> mit euch. Am Ende habt ihr alle den **gleichen Stand**.
+>
+> Wer schon fertig ist und mehr machen will, kann sich an die
+> optionalen Features wagen – siehe Tag-4-Slots."
 
-- HTML5-Boilerplate
-- Karten für Temperatur und Luftfeuchtigkeit
-- Verlaufsliste (Platzhalter)
-- CSS: Karten-Layout, Flexbox, Responsive
-- Verknüpfung der Files im HTML
-- Test: Browser zeigt Dashboard
+## Schritt 1 – `index.html` anlegen (5 min)
 
-Querverweise:
+**Lernziel**: Trainer zeigt das HTML-Grundgerüst.
 
-- Lernleitfaden:
+### Datei
+
+`app/index.html` (neu anlegen).
+
+### Was passiert
+
+Wir legen das HTML-Gerüst an mit zwei Karten und einer
+Verlaufsliste.
+
+### Was der Trainer tippt
+
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Raumklima Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="card" id="temp-card">
+      <h1>Temperatur</h1>
+      <p id="temp-value">–</p>
+    </section>
+
+    <section class="card" id="hum-card">
+      <h1>Luftfeuchtigkeit</h1>
+      <p id="hum-value">–</p>
+    </section>
+  </main>
+
+  <section class="card" id="history-card">
+    <h1>Verlauf</h1>
+    <ul id="history-list"></ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+### Trainer sagt
+
+> "Im Body haben wir ein `<main>` mit zwei Karten für
+> Temperatur und Luftfeuchtigkeit. Darunter kommt eine
+> dritte Karte mit der Verlaufsliste. Ganz unten
+> das `<script>`."
+
+### Andeutungen
+
+- **Vergiss die IDs**. Ohne `id="temp-value"` findet das
+  JavaScript gleich nichts.
+- **Reihenfolge Klammern**: jede `<section>` braucht ein
+  `</section>`.
+
+---
+
+## Schritt 2 – `style.css` anlegen (10 min)
+
+**Lernziel**: Trainer zeigt das CSS-Layout.
+
+### Datei
+
+`app/style.css` (neu anlegen).
+
+### Was passiert
+
+Wir stylen die Karten und ordnen sie mit Flexbox an.
+
+### Was der Trainer tippt
+
+```css
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  margin: 0;
+}
+
+main {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+
+.card {
+  flex: 1 1 280px;
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card h1 {
+  font-size: 1rem;
+  color: #555;
+  margin: 0 0 8px;
+}
+
+.card p {
+  font-size: 2rem;
+  color: #222;
+  margin: 0;
+}
+
+#history-card {
+  flex-basis: 100%;
+}
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#history-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 600px) {
+  main {
+    flex-direction: column;
+  }
+}
+```
+
+### Trainer sagt
+
+> "Flexbox legt die Karten nebeneinander. `flex-wrap: wrap`
+> lässt sie umbrechen. Auf schmalen Bildschirmen unter 600
+> Pixel stapeln wir mit `flex-direction: column`."
+
+### Andeutungen
+
+- **`flex: 1 1 280px`** vergessen → Karten dehnen sich auf
+  den ganzen Bildschirm.
+- **`@media (max-width: 600px)`** vergessen → Mobile sieht
+  aus wie Desktop.
+- **`text-align` für `<p>`**. Nicht nötig mit `margin: 0`.
+
+---
+
+## Schritt 3 – `script.js` Konstanten (3 min)
+
+**Lernziel**: Trainer zeigt, dass man `script.js` anlegt,
+auch wenn es vorerst leer ist.
+
+### Datei
+
+`app/script.js` (neu anlegen).
+
+### Was passiert
+
+Datei anlegen. Sie wird in Tag 2 mit Leben gefüllt.
+
+### Was der Trainer tippt
+
+```javascript
+// Tag 1: JavaScript noch leer.
+// Tag 2: Daten aus data.json + Statuslogik.
+```
+
+### Trainer sagt
+
+> "Wir legen die Datei jetzt schon an, damit das HTML sie
+> einbinden kann. Den Inhalt füllen wir morgen."
+
+### Andeutungen
+
+- **Datei fehlt komplett**. Browser zeigt im DevTools
+  `Failed to load resource`. Wir wollen aber keine
+  Überraschung am Tag 2.
+
+---
+
+## Schritt 4 – Test in Browser (5 min)
+
+**Lernziel**: Trainer zeigt, dass die App startet.
+
+### Trainer sagt
+
+> "Live-Server starten, Browser auf die URL, prüfen: zwei
+> Karten sichtbar? Verlaufsliste leer? Status unten? Wenn
+> ja: gut."
+
+### Andeutungen
+
+- **Nichts sichtbar**. CSS wurde nicht eingebunden.
+  `style.css` im `<head>` prüfen.
+- **Karten untereinander**. `display: flex` fehlt.
+
+---
+
+## Schritt 5 – Fragen & Aufräumen (10 min)
+
+**Trainer sagt**:
+
+> "Wer hat noch eine Frage zur Tag-1-Lösung?
+>
+> Wer will: macht die App **live** auf dem Beamer, holt sich
+> Hilfe bei einem Trainer, oder arbeitet schon an Tag-2-Sachen.
+>
+> Wer fertig ist: bitte **committen und pushen** auf euren
+> Branch.
+>
+> Morgen: Daten aus `data.json` laden, Statuslogik,
+> Verlauf."
+
+### Häufige Fragen
+
+- **"Kann ich die Karten-Farben anders haben?"** "Ja, wähle
+  deine eigenen Farben. Wir machen das in Tag 4 Polish."
+- **"Muss die Verlaufsliste schon voll sein?"** "Nein, das
+  kommt Tag 2."
+- **"Was, wenn ich andere IDs gewählt habe?"** "Dann musst du
+  Tag 2 entsprechend anpassen – oder die IDs jetzt umbenennen."
+
+---
+
+## Zusammenfassung Tag 1
+
+Am Ende der Session hat **jede/r Lernende**:
+
+- `app/index.html` mit zwei Karten + Verlaufsliste.
+- `app/style.css` mit Layout, Flexbox, Mobile-Query.
+- `app/script.js` (leer, für Tag 2 vorbereitet).
+- Browser zeigt das Dashboard.
+
+**Pflicht-Commits**: Stand am Ende der Session committen.
+
+## Wo gibt's Hilfe?
+
+- Diese Anweisung: trainers/briefing.
+- Lernleitfaden-Tag-1-Projekt:
   https://heiligerg.github.io/ae-raumklima-bootcamp/tag-1/projekt-dashboard/
-- Projekt-Schritt-Template:
-  https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/projekt-schritt-template/
+- Trainer-Kollegen bei konzeptuellen Fragen.
