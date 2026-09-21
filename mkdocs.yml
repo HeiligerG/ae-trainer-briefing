@@ -86,11 +86,13 @@ nav:
       - "Verhaltenskodex": code-of-conduct.md
   - Hinweise:
       - "Allgemeine Trainer-Hinweise": hinweise.md
+      - "Tagesplanung (Übersicht)": tagesplanung.md
       - "Risiken & Fallbacks": risiken-und-fallbacks.md
   - Demo:
       - "Demo-Sensor-Setup": demo-sensor.md
   - Präsentationen:
       - praesentationen/index.md
+      - "Template (Vorlage)": praesentationen/template.md
       - "Tag 1": praesentationen/tag-1.md
       - "Tag 2": praesentationen/tag-2.md
       - "Tag 3": praesentationen/tag-3.md
@@ -102,11 +104,13 @@ nav:
       - "Tag 5 – Demo": praesentationen/tag-5-demo.md
   - Live-Coding (im Vortrag):
       - live-coding/index.md
+      - "Template (Vorlage)": live-coding/template.md
       - "Tag 1": live-coding/tag-1.md
       - "Tag 2": live-coding/tag-2.md
       - "Tag 3": live-coding/tag-3.md
   - Trainer-Live-Coding (Tag-Ende):
       - trainer-live-coding/index.md
+      - "Template (Vorlage)": trainer-live-coding/template.md
       - "Tag 1": trainer-live-coding/tag-1.md
       - "Tag 2": trainer-live-coding/tag-2.md
       - "Tag 3": trainer-live-coding/tag-3.md

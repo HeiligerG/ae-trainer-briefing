@@ -255,5 +255,5 @@ select.addEventListener('change', () => {
 
 ## Wo gibt's Hilfe?
 
-- [Tag-4-Auswahl-Slots im Trainer-Repo](../praesentationen/tag-4-kurz/).
+- [Tag-4-Auswahl-Slots im Trainer-Repo](../praesentationen/tag-4-kurz/index.md).
 - [Trainer-Template](./template.md).

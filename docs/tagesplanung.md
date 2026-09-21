@@ -8,22 +8,22 @@
 
 | Was | Wo |
 |---|---|
-| Tag 1 Theorie-Vortrag | [`praesentationen/tag-1.md`](../praesentationen/tag-1.md) |
-| Tag 1 Live-Coding-Snippets | [`live-coding/tag-1.md`](../live-coding/tag-1.md) |
-| Tag 1 End-of-Day-Session | [`trainer-live-coding/tag-1.md`](../trainer-live-coding/tag-1.md) |
-| Tag 2 Theorie-Vortrag | [`praesentationen/tag-2.md`](../praesentationen/tag-2.md) |
-| Tag 2 Live-Coding-Snippets | [`live-coding/tag-2.md`](../live-coding/tag-2.md) |
-| Tag 2 End-of-Day-Session | [`trainer-live-coding/tag-2.md`](../trainer-live-coding/tag-2.md) |
-| Tag 3 Theorie-Vortrag | [`praesentationen/tag-3.md`](../praesentationen/tag-3.md) |
-| Tag 3 Live-Coding-Snippets | [`live-coding/tag-3.md`](../live-coding/tag-3.md) |
-| Tag 3 End-of-Day-Session | [`trainer-live-coding/tag-3.md`](../trainer-live-coding/tag-3.md) |
-| Tag 4 Auswahl-Slots | [`praesentationen/tag-4-kurz/index.md`](../praesentationen/tag-4-kurz/index.md) |
-| Tag 4 Polish-Session | [`trainer-live-coding/tag-4.md`](../trainer-live-coding/tag-4.md) |
-| Tag 5 Demo-Moderation | [`praesentationen/tag-5-demo.md`](../praesentationen/tag-5-demo.md) |
-| Tag 5 Live-Moderation | [`trainer-live-coding/tag-5-demo.md`](../trainer-live-coding/tag-5-demo.md) |
-| Allgemeine Hinweise | [`hinweise.md`](../hinweise.md) |
-| Risiken & Fallbacks | [`risiken-und-fallbacks.md`](../risiken-und-fallbacks.md) |
-| Demo-Sensor-Setup | [`demo-sensor.md`](../demo-sensor.md) |
+| Tag 1 Theorie-Vortrag | [`praesentationen/tag-1.md`](praesentationen/tag-1.md) |
+| Tag 1 Live-Coding-Snippets | [`live-coding/tag-1.md`](live-coding/tag-1.md) |
+| Tag 1 End-of-Day-Session | [`trainer-live-coding/tag-1.md`](trainer-live-coding/tag-1.md) |
+| Tag 2 Theorie-Vortrag | [`praesentationen/tag-2.md`](praesentationen/tag-2.md) |
+| Tag 2 Live-Coding-Snippets | [`live-coding/tag-2.md`](live-coding/tag-2.md) |
+| Tag 2 End-of-Day-Session | [`trainer-live-coding/tag-2.md`](trainer-live-coding/tag-2.md) |
+| Tag 3 Theorie-Vortrag | [`praesentationen/tag-3.md`](praesentationen/tag-3.md) |
+| Tag 3 Live-Coding-Snippets | [`live-coding/tag-3.md`](live-coding/tag-3.md) |
+| Tag 3 End-of-Day-Session | [`trainer-live-coding/tag-3.md`](trainer-live-coding/tag-3.md) |
+| Tag 4 Auswahl-Slots | [`praesentationen/tag-4-kurz/index.md`](praesentationen/tag-4-kurz/index.md) |
+| Tag 4 Polish-Session | [`trainer-live-coding/tag-4.md`](trainer-live-coding/tag-4.md) |
+| Tag 5 Demo-Moderation | [`praesentationen/tag-5-demo.md`](praesentationen/tag-5-demo.md) |
+| Tag 5 Live-Moderation | [`trainer-live-coding/tag-5-demo.md`](trainer-live-coding/tag-5-demo.md) |
+| Allgemeine Hinweise | [`hinweise.md`](hinweise.md) |
+| Risiken & Fallbacks | [`risiken-und-fallbacks.md`](risiken-und-fallbacks.md) |
+| Demo-Sensor-Setup | [`demo-sensor.md`](demo-sensor.md) |
 
 ## Was ändert sich zu V1?
 
@@ -80,7 +80,7 @@ Plus für Tag 5:
 
 ## Weiterführend
 
-- [`hinweise.md`](../hinweise.md) – allgemeine Trainer-Hinweise.
-- [`risiken-und-fallbacks.md`](../risiken-und-fallbacks.md) –
+- [`hinweise.md`](hinweise.md) – allgemeine Trainer-Hinweise.
+- [`risiken-und-fallbacks.md`](risiken-und-fallbacks.md) –
   Szenario-Pläne.
-- [`demo-sensor.md`](../demo-sensor.md) – Sensor-Setup.
+- [`demo-sensor.md`](demo-sensor.md) – Sensor-Setup.

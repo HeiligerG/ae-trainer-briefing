@@ -16,7 +16,7 @@ Diese Skripte sind **kurz** (5–15 min) und passen **direkt nach
 einem Happen**. Sie zeigen das gerade Erklärte in Aktion.
 
 Die **Tag-Ende-Sessions** (1 h) sind im Bereich
-[`../trainer-live-coding/`](../trainer-live-coding/) – sie zeigen
+[`../trainer-live-coding/`](../trainer-live-coding/index.md) – sie zeigen
 die **exakte Projekt-Lösung** des Tages.
 
 Siehe auch:

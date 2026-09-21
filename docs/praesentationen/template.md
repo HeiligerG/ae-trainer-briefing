@@ -159,14 +159,14 @@ direkt folgt, **klar** sagen.
 ```
 
 Verweis auf das nächste Skript (siehe
-[`../live-coding/`](../live-coding/)).
+[`../live-coding/`](../live-coding/index.md)).
 
 ---
 
 ## Reihenfolge der Happen im Tages-Skript
 
-Die Skripte in [`praesentationen/tag-1.md`](../tag-1.md),
-[`tag-2.md`](../tag-2.md), [`tag-3.md`](../tag-3.md) sind nach
+Die Skripte in [`praesentationen/tag-1.md`](tag-1.md),
+[`tag-2.md`](tag-2.md), [`tag-3.md`](tag-3.md) sind nach
 **Tag und Happen** geordnet:
 
 | Position | Tag 1 | Tag 2 | Tag 3 |
@@ -267,7 +267,7 @@ Die Skripte in [`praesentationen/tag-1.md`](../tag-1.md),
 ## Querverweise
 
 - **Live-Coding-Skripte** folgen einem ähnlichen Muster, sind aber
-  code-zentriert (siehe [`../live-coding/template-leer.md`](../live-coding/template-leer.md) – wird in T32 erstellt).
+  code-zentriert (siehe [`../live-coding/template.md`](../live-coding/template.md)).
 - **Sprachstil V2**:
   https://heiligerg.github.io/ae-raumklima-bootcamp/sprachstil-v2/
 - **Curriculum V2** (Tagesstruktur, Lernziele):

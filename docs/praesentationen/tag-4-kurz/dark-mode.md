@@ -1,7 +1,7 @@
 # Slot 1 – Dark Mode (10–15 min)
 
 > **Slot 1 von 4** an Tag 4. Freiwillig. Vor dem ersten
-> Einsatz [Präsentations-Template](./template.md) lesen.
+> Einsatz [Präsentations-Template](../template.md) lesen.
 
 ## Lernziel
 
