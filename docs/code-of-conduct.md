@@ -1,7 +1,7 @@
 # Verhaltenskodex
 
 > Diese Seite ist eine **Kopie** von
-> [`CODE_OF_CONDUCT.md`](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/CODE_OF_CONDUCT.md)
+> [`CODE_OF_CONDUCT.md`](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/CODE_OF_CONDUCT.md)
 > im Repo-Root, damit sie in der Navigation erscheint.
 
 ## Kurzfassung
@@ -13,4 +13,4 @@
 5. **KI** für eigene Vorbereitung erlaubt, **nicht** für Material
    ohne Prüfung weitergeben.
 
-Ausführlich: siehe [`CODE_OF_CONDUCT.md`](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/CODE_OF_CONDUCT.md).
+Ausführlich: siehe [`CODE_OF_CONDUCT.md`](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/CODE_OF_CONDUCT.md).
