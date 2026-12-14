@@ -9,30 +9,32 @@
 
 | Risiko | Wahrscheinlichkeit | Auswirkung | Massnahme |
 |---|---|---|---|
-| WLAN fällt aus | Mittel | Mittel | 2-stufig-Fallback; Demo offline weiterlaufen lassen |
-| SuvaSense-Backend nicht erreichbar | Mittel | Mittel | `docker compose restart backend`; Fallback greift |
-| MQTT-Broker nicht erreichbar | Mittel | Hoch | Trainer publiziert manuell via `mosquitto_pub` |
-| Postgres nicht erreichbar | Niedrig | Hoch | `docker compose restart postgres`; Backend wartet auf Healthcheck |
+| WLAN fällt aus | Mittel | Mittel | Datei-Fallback, sofern lokaler Live Server und `data.json` erreichbar bleiben |
+| SuvaSense-Backend nicht erreichbar | Mittel | Mittel | Zuständige Plattformbetreuung prüft Logs; AE nutzt Datei-Fallback |
+| MQTT-Broker nicht erreichbar | Mittel | Hoch | Broker/Netzweg durch Plattformbetreuung prüfen; kein Publish gegen ausgefallenen Broker |
+| Postgres nicht erreichbar | Niedrig | Hoch | Zuständige Betreuung folgt PE-Betriebsanleitung, Daten erhalten |
 | Lernende überfordert | Mittel | Hoch | Aufgaben vereinfachen, MVP-Fokus |
 | Lernende unterfordert | Mittel | Niedrig | Optionale Features (Tag 4 Auswahl-Slots) |
-| Git-Konflikte | Hoch | Niedrig | Oft pullen, kleine Commits, Feature-Branches |
+| Git-Konflikte | Hoch | Niedrig | Kleine Commits im eigenen Arbeitsbranch; kein Branch pro Tag nötig |
 | Laptop-Probleme | Niedrig | Hoch | Ersatz-Laptop bereit haben |
 | Zeit reicht nicht | Hoch | Mittel | MVP-Fokus, DoD rigoros anwenden |
-| Demo schlägt fehl | Niedrig | Hoch | Fallback funktioniert garantiert, vorher 2× durchlaufen |
+| Demo schlägt fehl | Niedrig | Hoch | Datei-Fallback gezielt prüfen, Backup bereithalten |
 
 ## Fallback-Pläne
 
 ### Szenario 1: WLAN-Ausfall
 
-1. Ruhe bewahren – die App funktioniert komplett offline.
-2. **V2-Fallback greift**: App holt Daten aus `data.json`
-   (siehe [`../praesentationen/](../praesentationen/index.md)` →
+1. Ruhe bewahren – der Datei-Fallback garantiert keinen vollständigen
+   Offlinebetrieb. Lokaler Live Server und `data.json` müssen erreichbar sein.
+2. **V2-Fallback greift unter dieser Voraussetzung**: App holt Daten aus `data.json`
+   (siehe [Präsentationen](praesentationen/index.md) →
    Fallback-Strategie und
    [`heiligerg.github.io/ae-raumklima-bootcamp/projekt/fallback-strategie/`](https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/fallback-strategie/)).
 3. Auto-Refresh schlägt zwar fehl, aber die Werte bleiben
    sichtbar.
 4. Git funktioniert nicht → lokale Commits, später pushen.
-5. Präsentation offline halten (Snapshot zeigen).
+5. Dateidaten als solche zeigen; wenn App oder Datei nicht erreichbar
+   sind, auf das vorbereitete Backup ausweichen.
 
 !!! info "V2 hat KEIN localStorage mehr"
     In V1 wurde im WLAN-Ausfall ein `localStorage`-Snapshot
@@ -43,36 +45,36 @@
 ### Szenario 2: SuvaSense-Backend nicht erreichbar
 
 1. V2-Fallback greift (sichtbar im Browser, kein UI-Change nötig).
-2. Backend neu starten:
-   `docker compose -f SuvaSense/docker-compose.yml restart backend`.
-3. Falls das nicht hilft: `docker compose logs backend` lesen.
-4. Im Notfall: gesamten Stack neu bauen:
-   `docker compose down && docker compose up -d --build`.
-5. Demo funktioniert mit Fallback weiterhin.
+2. Benannte Umgebung und Betriebsansprechperson prüfen: PE-
+   Lernplattform oder getrennte Trainer-Referenz? Logs gemeinsam lesen.
+3. Neustart nur mit den Plattformverantwortlichen abstimmen;
+   Betriebsschritte stehen im aktiven PE-Kursstand.
+4. Kein ungefragtes Stoppen oder Neubauen des gemeinsamen Stacks.
+5. Dateidaten als solche zeigen, sofern lokaler Server und Datei erreichbar bleiben.
 
 ### Szenario 2b: MQTT-Broker nicht erreichbar
 
-1. `docker compose -f SuvaSense/docker-compose.yml logs mosquitto` lesen.
-2. `docker compose restart mosquitto` versuchen.
-3. `mosquitto_pub` testen:
+1. Benannte Plattformbetreuung prüft Brokerstatus und Netzweg nach
+   dem aktiven PE-Kursstand. Ein Publish ersetzt keinen laufenden Broker.
+2. Wenn Broker erreichbar, eine ausdrücklich eigene Testserial verwenden:
 
    ```bash
    docker compose -f SuvaSense/docker-compose.yml exec mosquitto \
-     mosquitto_pub -t suva/DEMO-001/data \
+      mosquitto_pub -t suva/AE-TEST-001/data \
      -m '{"bme680":{"temp":22,"hum":50,"press":1013,"gas":100}}'
    ```
 
-4. Falls Messages ankommen aber nicht im Backend ankommen:
-   Backend subscribt nicht → `docker compose restart backend`.
+3. Falls Messages empfangen werden, aber nicht in der API erscheinen:
+   Ingest-/DB-Pfad mit den Verantwortlichen prüfen, nicht ungefragt restarten.
 
 ### Szenario 2c: Postgres nicht erreichbar
 
-1. `docker compose -f SuvaSense/docker-compose.yml logs postgres`.
-2. Häufig: Disk voll → `docker system prune` (vorsichtig!).
-3. Oder: `docker compose down postgres && docker compose up -d
-   postgres` (Daten bleiben im Volume).
-4. Im Notfall: `docker compose down -v` (Daten weg!) – nur als
-   letzte Option.
+1. Zuständige Plattformbetreuung prüft Status und Postgres-/Backend-Logs.
+2. Betriebsschritte im aktiven
+   [PE-Kursstand](https://github.com/HeiligerG/pe-raumklima-bootcamp/blob/master/docs/tag-3/hands-on-docker-stack.md)
+   verwenden, keine zweite AE-Betriebsanleitung aufbauen.
+3. Daten und Nachweise erhalten; kein ungefragtes `down -v`,
+   `prune` oder Neubauen des gemeinsamen Stacks.
 
 ### Szenario 3: Lernende/r hängt stark hinterher
 
@@ -84,18 +86,16 @@
     - Admin-Seite weglassen.
     - Verlauf stark vereinfachen (nur 3 Push-Bundles).
 
-2. **Optional-Block an Tag 4 streichen**, stattdessen weiter
-   am Pflichtumfang arbeiten.
+2. An Tag 4 freiwillige Hilfe für offene Pflichtaufgaben anbieten;
+   keine zusätzliche gemeinsame Pflichtzeit einführen.
 3. Zusätzliches Coaching (Trainer setzt sich 20 min dazu).
 4. Code-Qualität nicht erzwingen – Hauptsache es funktioniert.
 
-!!! warning "Bugfix-Phase hat Vorrang vor Optional-Block"
-    Wenn an Tag 4 um 12:00 (Ende Testen) noch offene Bugs in
-    der Pflicht bestehen, wird der **Optional-Block gestrichen**
-    und die Bugfix-Zeit verlängert. Lieber eine App ohne
-    Charts/Dark-Mode, die im Demo nicht crasht, als eine App
-    mit allem, die bei der Präsentation versagt. Die Probe-Demo
-    ist nicht verhandelbar.
+!!! tip "Bestehenden Stand vor Zusatzfeatures stabilisieren"
+    Lieber eine App ohne Charts/Dark-Mode, deren Pflichtstand
+    funktioniert, als eine App mit allem, die bei der Präsentation
+    versagt. Tag 4 bleibt frei; Bugfixhilfe und Probe-Demo sind
+    Angebote, keine neuen Pflichtblöcke.
 
 ### Szenario 4: Lernende/r ist zu schnell fertig
 
@@ -112,9 +112,15 @@
 
 ### Szenario 5: Demo schlägt fehl
 
-1. **Vorbeugen**: V2-Fallback funktioniert garantiert.
-2. **Vorbeugen**: Jede/r Lernende läuft 2× Probe-Demo (inkl.
-   Fallback-Demo: WLAN trennen).
+1. **Vorbeugen**: Datei-Fallback gezielt prüfen, nicht garantieren.
+2. **Vorbeugen**: Eine freiwillige Probe-Demo anbieten (inkl.
+   Fallback-Demo: nur API-Anfragen an `http://<host>:8080/api/v1/*`
+   blockieren oder temporär falsche API-Basisadresse setzen).
+   Lokalen Live Server und `data.json` erreichbar lassen. Nach einem
+   Live-Lauf und bei frischem Start ohne Sensorliste prüfen:
+   Karten, Verlauf und Status zeigen Dateidaten, die Auswahl den
+   Demo-/Dateieintrag. Danach Blockierung entfernen bzw.
+   Originaladresse wiederherstellen und Live-Aufruf erneut prüfen.
 3. Wenn doch: Trainer moderiert ("zeigt uns einfach den Code").
 4. Positiv bleiben: Beim nächsten Mal klappt's.
 
@@ -169,4 +175,4 @@
 | Fallback | API → localStorage → data.json | API → data.json |
 | Sensor-WLAN-Reihenfolge | alles neu aufsetzen | gleich, aber weniger Stellen, wo es klemmt |
 | Theorie-Stoff | grosses Vor-Selbst-Lernen | Happen + Live-Coding (Trainer muss öfter reden) |
-| Demo-Backup | Snapshot im localStorage | data.json (immer vorhanden) |
+| Demo-Backup | Snapshot im localStorage | Selbst angelegte data.json, sofern lokal erreichbar |

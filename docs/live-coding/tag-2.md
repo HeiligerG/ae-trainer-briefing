@@ -70,15 +70,16 @@ console.log(greet('Welt'));
 
 ```javascript
 function updateTemp(value) {
-  document.getElementById('temp-card').textContent = value + ' °C';
+  document.getElementById('temp-value').textContent = value + ' °C';
 }
 ```
 
 **Trainer sagt**:
 
 > "Wir schreiben eine Funktion `updateTemp`. Sie nimmt einen
-> Wert. Sie sucht das Element mit der ID `temp-card`. Sie
-> setzt seinen Text mit `textContent`."
+> Wert. Sie sucht das Wertelement mit der ID `temp-value`. Sie
+> setzt seinen Text mit `textContent`; die Karte mit ihren
+> übrigen Kindelementen bleibt erhalten."
 
 2. **Aufruf testen** – in der Konsole:
 
@@ -102,6 +103,9 @@ updateTemp(23.4);
 ---
 
 ## Snippet 3.1 – JSON.parse und Felder lesen (~10 min)
+
+Das folgende flache JSON ist ein isoliertes Grundlagenbeispiel,
+nicht das verschachtelte Bundle-Format des Hauptprojekts.
 
 **Lernziel**: JSON-Text in ein JavaScript-Objekt verwandeln
 und Felder lesen.
@@ -157,7 +161,7 @@ vom Server holt.
 1. **Ergänzen** in `script.js`:
 
 ```javascript
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 
 async function getBundles(serial) {
   try {
@@ -185,6 +189,11 @@ getBundles('abc-123').then(items => console.log(items));
 > `async`-Funktion. `await fetch` wartet auf die Antwort.
 > Wir prüfen `response.ok`. Wenn nein: Fehler werfen.
 > Dann JSON lesen. Items zurückgeben."
+
+`<host>` durch die gewählte Plattform ersetzen. Die Basis enthält
+Port und `/api/v1`; die vollständige URL ergänzt `/sensors/...`.
+Dieses isolierte Fetch-Beispiel gibt bei Fehlern `[]` zurück;
+der Datei-Fallback folgt im Hauptprojekt bzw. an Tag 3.
 
 **Was schiefgehen kann**:
 
@@ -216,11 +225,18 @@ function tempStatus(temperature) {
 }
 ```
 
-2. **Im DOM anwenden** – in der Konsole:
+2. **Status-Element anlegen** – in `index.html` innerhalb der
+   Temperaturkarte nach `temp-value` (falls noch nicht vorhanden):
+
+```html
+<p id="temp-status" class="status gut">–</p>
+```
+
+3. **Im DOM anwenden** – in der Konsole:
 
 ```javascript
 const status = tempStatus(23.4);
-document.getElementById('temp-card-status').textContent = status;
+document.getElementById('temp-status').textContent = status;
 ```
 
 **Trainer sagt**:
@@ -231,7 +247,7 @@ document.getElementById('temp-card-status').textContent = status;
 
 **Was schiefgehen kann**:
 
-- **Status wird nicht angezeigt**. ID `temp-card-status`
+- **Status wird nicht angezeigt**. ID `temp-status`
   existiert nicht im HTML. Erst im HTML anlegen.
 
 **Überleitung**:

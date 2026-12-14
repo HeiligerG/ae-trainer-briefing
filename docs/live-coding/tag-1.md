@@ -5,6 +5,8 @@
 
 Voraussetzungen:
 
+- Im eigenen Codebase-Fork `uebungen/tag-1/` selbst anlegen,
+  falls der Ordner fehlt (Git speichert keine leeren Ordner).
 - VS Code geöffnet, im Ordner `uebungen/tag-1/`.
 - Live-Server-Extension installiert.
 - Browser offen.

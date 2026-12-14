@@ -9,6 +9,12 @@ Theorie, keine Übung. Der Trainer ist **Moderator** und
 
 ## Vor der Demo (15 min vorher)
 
+AE-Einzelbeiträge in die mit PE/EDB vereinbarte Reihenfolge
+innerhalb des bestehenden Tag-5-Rahmens einordnen. Vor jedem
+Beitrag Datenquelle ehrlich benennen: PE-Lernplattform, getrennte
+Referenz, Simulation oder Datei-Fallback. Die Plattform bleibt
+bis zum Ende der gemeinsamen Nutzung verfügbar; kein neues AE-Feature nötig.
+
 ### Trainer-Checkliste
 
 - [ ] Beamer funktioniert.

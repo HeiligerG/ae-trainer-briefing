@@ -2,7 +2,7 @@ site_name: AE Trainer Briefing
 site_description: Trainer-Material für das AE-Bootcamp – V2-Setup (im Aufbau)
 site_author: Gianluca Barbieri
 repo_url: https://github.com/HeiligerG/ae-trainer-briefing
-edit_uri: edit/bootcamp-v2/docs/
+edit_uri: edit/master/docs/
 
 theme:
   name: material
@@ -84,6 +84,7 @@ nav:
   - Start:
       - "Trainer-Briefing": index.md
       - "Verhaltenskodex": code-of-conduct.md
+      - "Changelog": changelog.md
   - Hinweise:
       - "Allgemeine Trainer-Hinweise": hinweise.md
       - "Tagesplanung (Übersicht)": tagesplanung.md
