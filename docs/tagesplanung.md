@@ -59,7 +59,9 @@ Plus für Tag 5:
 
 ### Tag 3
 
-- SuvaSense-Stack läuft und ist erreichbar
+- PE-Lernplattform oder getrennte Referenz vor U3 ausdrücklich
+  gewählt, Umgebung und Betriebsansprechperson benannt?
+- Gewählter SuvaSense-Stack läuft und ist erreichbar
   (`curl http://<host>:8080/health`)?
 - Demo-Sensor publiziert?
 - API-URL und Seriennummer an Lernenden verteilt?
@@ -69,14 +71,17 @@ Plus für Tag 5:
 
 - Demo-Reihenfolge erstellt.
 - Backup-Demo-Sensor bereit.
-- Bei offenen Bugs an Tag 4 um 12:00: Bugfix statt Optional.
-- Probe-Demo an Tag 4 Nachmittag – Zeit nehmen.
+- Bei offenen Bugs Hilfe anbieten; Tag 4 bleibt frei, kein
+  festes Bugfix-/Optional-Pflichtfenster.
+- Probe-Demo und Backup-Aufnahme als freiwillige Angebote bereitstellen.
 
 ### Tag 5
 
 - Grill organisiert.
 - Kamera für Abschluss-Video bereit.
-- SuvaSense-Stack herunterfahren (`docker compose down`).
+- Gewählte Plattform erst **nach** gemeinsamer Nutzung und
+  Freigabe der Betriebsverantwortlichen herunterfahren. PE-
+  Nachweise und Daten vorher sichern; nicht während AE-/EDB-Demos.
 
 ## Weiterführend
 

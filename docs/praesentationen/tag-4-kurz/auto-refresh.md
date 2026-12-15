@@ -38,25 +38,41 @@ Du kannst mit **`setInterval`** Daten automatisch
 
 ## Code (Live-Coding)
 
-**Schritt 1** – Auto-Refresh-Funktion in `script.js`:
+**Schritt 1** – Auto-Refresh-Funktion in `script.js`, vor den
+Startaufrufen. Voraussetzung ist `loadAndRender` aus dem
+[Tag-3-Abschluss](../../trainer-live-coding/tag-3.md): Es sperrt
+die Auswahl während des ganzen Abrufs inklusive Fallback und
+Darstellung, überspringt parallele Aufrufe und gibt in `finally`
+auch nach Fehlern frei. Keine zusätzliche Fehler-UI nötig.
 
 ```javascript
-function startAutoRefresh(serial, intervalMs = 30000) {
-  return setInterval(() => loadAndRender(serial), intervalMs);
+function startAutoRefresh(intervalMs = 30000) {
+  return setInterval(() => loadAndRender(select.value), intervalMs);
 }
 ```
 
-**Schritt 2** – Beim Sensor-Wechsel stoppen und neu starten:
+**Schritt 2** – Variable oben ergänzen und bisherigen
+`change`-Handler **ersetzen**, nicht einen zweiten ergänzen:
 
 ```javascript
 let refreshTimer = null;
 
-select.addEventListener('change', () => {
+select.addEventListener('change', async () => {
+  if (!select.value || select.disabled) return;
   if (refreshTimer) clearInterval(refreshTimer);
-  loadAndRender(select.value);
-  refreshTimer = startAutoRefresh(select.value);
+  await loadAndRender(select.value);
+  refreshTimer = startAutoRefresh();
 });
 ```
+
+Die Tag-3-Startaufrufe bleiben einmal erhalten. **Danach** einmal:
+
+```javascript
+refreshTimer = startAutoRefresh();
+```
+
+Der Timer verwendet die aktuelle Auswahl, keine veraltete
+Seriennummer; auch nach dem Zurücksetzen auf Demo-/Dateidaten.
 
 **Trainer sagt**:
 
@@ -73,7 +89,8 @@ fetch-Aufruf.
 ## Was schiefgehen kann
 
 - **Mehrere Requests gleichzeitig**. `clearInterval`
-  fehlt. Symptom: Daten flackern, Konsole voller Calls.
+  oder der Lade-Guard fehlt. Die gemeinsame Ladefunktion auch
+  für Timer und Initialaufruf nutzen; nicht direkt `getBundles` aufrufen.
 - **`setInterval is not defined`**. Browser ist zu alt –
   realistisch nicht der Fall. Falls doch: Polyfill.
 

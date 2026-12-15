@@ -164,10 +164,10 @@ main {
 
 ---
 
-## Schritt 3 – `script.js` Konstanten (3 min)
+## Schritt 3 – `script.js`: Werte und Verlauf (10 min)
 
-**Lernziel**: Trainer zeigt, dass man `script.js` anlegt,
-auch wenn es vorerst leer ist.
+**Lernziel**: Trainer zeigt die drei bereits im Projekt verlangten
+Funktionen zum Setzen der Werte und Hinzufügen von Verlaufseinträgen.
 
 ### Datei
 
@@ -175,19 +175,45 @@ auch wenn es vorerst leer ist.
 
 ### Was passiert
 
-Datei anlegen. Sie wird in Tag 2 mit Leben gefüllt.
+Die Werte lassen sich per Konsole setzen. Zwei Beispielaufrufe
+füllen den Verlauf bereits beim Laden der Seite.
 
 ### Was der Trainer tippt
 
 ```javascript
-// Tag 1: JavaScript noch leer.
-// Tag 2: Daten aus data.json + Statuslogik.
+function updateTemp(value) {
+  document.getElementById('temp-value').textContent = value + ' °C';
+}
+
+function updateHum(value) {
+  document.getElementById('hum-value').textContent = value + ' %';
+}
+
+function addHistory(temp, time) {
+  const li = document.createElement('li');
+  li.textContent = time + '  ' + temp + ' °C';
+  document.getElementById('history-list').appendChild(li);
+}
+
+addHistory(23.0, '08:00');
+addHistory(22.7, '08:05');
 ```
 
 ### Trainer sagt
 
-> "Wir legen die Datei jetzt schon an, damit das HTML sie
-> einbinden kann. Den Inhalt füllen wir morgen."
+> "`updateTemp` und `updateHum` ändern nur das Wertelement,
+> nicht die ganze Karte. `addHistory` hängt einen Eintrag an.
+> Morgen ersetzen wir die Beispielaufrufe durch geladene Daten."
+
+In der Browser-Konsole wie im Projekt testen:
+
+```javascript
+updateTemp(23.4);
+updateHum(42);
+```
+
+Die zusätzlichen sieben Minuten liegen innerhalb der bestehenden
+einstündigen Session; es kommt kein weiterer Stoff hinzu.
 
 ### Andeutungen
 
@@ -204,8 +230,9 @@ Datei anlegen. Sie wird in Tag 2 mit Leben gefüllt.
 ### Trainer sagt
 
 > "Live-Server starten, Browser auf die URL, prüfen: zwei
-> Karten sichtbar? Verlaufsliste leer? Status unten? Wenn
-> ja: gut."
+> Karten sichtbar? Nach `updateTemp(23.4)` und `updateHum(42)`
+> beide Werte da? Zwei Verlaufseinträge nach Reload? Wenn ja: gut.
+> Einen Temperaturstatus ergänzen wir erst morgen."
 
 ### Andeutungen
 
@@ -234,8 +261,8 @@ Datei anlegen. Sie wird in Tag 2 mit Leben gefüllt.
 
 - **"Kann ich die Karten-Farben anders haben?"** "Ja, wähle
   deine eigenen Farben. Wir machen das in Tag 4 Polish."
-- **"Muss die Verlaufsliste schon voll sein?"** "Nein, das
-  kommt Tag 2."
+- **"Muss die Verlaufsliste schon voll sein?"** "Zwei
+  Beispieleinträge sind heute da; geladene Messwerte kommen Tag 2."
 - **"Was, wenn ich andere IDs gewählt habe?"** "Dann musst du
   Tag 2 entsprechend anpassen – oder die IDs jetzt umbenennen."
 
@@ -247,7 +274,8 @@ Am Ende der Session hat **jede/r Lernende**:
 
 - `app/index.html` mit zwei Karten + Verlaufsliste.
 - `app/style.css` mit Layout, Flexbox, Mobile-Query.
-- `app/script.js` (leer, für Tag 2 vorbereitet).
+- `app/script.js` mit `updateTemp`, `updateHum`, `addHistory`
+  und den zwei Verlauf-Beispielaufrufen.
 - Browser zeigt das Dashboard.
 
 **Pflicht-Commits**: Stand am Ende der Session committen.

@@ -48,7 +48,7 @@ Was **tut** dieser Code. Nicht was der Trainer sagt.
 ### 4. Was der Trainer tippt – in Reihenfolge
 
 ```javascript
-const API_BASE = 'http://<trainer-box>:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 const MIN_GUT = 20;
 const MAX_GUT = 26;
 ```
@@ -129,7 +129,7 @@ Wenn die Session mehrere Aspekte umfasst (z. B. Konstanten
 > **Was der Trainer tippt**:
 >
 > ```javascript
-> const API_BASE = 'http://<trainer-box>:3000';
+> const API_BASE = 'http://<host>:8080/api/v1';
 >
 > const MIN_GUT = 20;
 > const MAX_GUT = 26;

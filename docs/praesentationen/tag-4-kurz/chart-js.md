@@ -49,14 +49,17 @@ in deine App einbauen.
 **Schritt 3** – Daten übergeben in `script.js`:
 
 ```javascript
+let historyChart = null;
+
 function renderChart(items) {
   const canvas = document.getElementById('history-chart');
   const ctx = canvas.getContext('2d');
 
-  const labels = items.map(item => item.timestamp);
-  const data = items.map(item => item.temperature);
+  const labels = items.map(item => item.recorded_at);
+  const data = items.map(item => item.readings.bme680.temp_c);
 
-  new Chart(ctx, {
+  if (historyChart) historyChart.destroy();
+  historyChart = new Chart(ctx, {
     type: 'line',
     data: {
       labels: labels,
@@ -70,6 +73,19 @@ function renderChart(items) {
   });
 }
 ```
+
+Variable und Funktion vor dem Startaufruf platzieren. In der
+vorhandenen gemeinsamen Ladefunktion `loadAndRender` aus Tag 3
+**nach** `renderHistory(items);` ergänzen:
+
+```javascript
+renderChart(items);
+```
+
+Damit wird das Diagramm beim Start, Sensorwechsel und optionalen
+Timer nach dem Laden gerendert. Die vorherige Chart-Instanz wird
+zerstört, bevor derselbe Canvas wiederverwendet wird. Die Lade-Sperre
+inklusive `finally` bleibt erhalten. Das ist nur bei gewähltem Chart-Feature nötig.
 
 ## Probier es aus
 

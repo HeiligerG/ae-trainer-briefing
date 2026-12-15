@@ -165,7 +165,6 @@ Live-Server läuft auf Demo-Projekte, etc.).
 >
 > Was habt ihr gelernt? Was war überraschend? Was war
 > frustrierend?"
-```
 
 **Trainer macht Moderation**:
 

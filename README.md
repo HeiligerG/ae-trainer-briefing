@@ -2,9 +2,9 @@
 
 Trainer-Material für das AE-Bootcamp (V2).
 
-> **Status (V2-Setup)**: dieses Repo ist im Aufbau. Inhalte werden in
-> `bootcamp-v2`-Branch geschrieben. Merge nach `master` erst nach
-> expliziter Freigabe (siehe Phase 9 der V2-Tasks).
+> **Status**: Die V2-Inhalte liegen auf `master`. Die aktive
+> Trainer-Dokumentation steht unter `docs/`; historische
+> V2-Planungsdateien ersetzen diese Anleitungen nicht.
 
 ## Was ist hier drin?
 
@@ -19,7 +19,7 @@ Das Material ist **ausserhalb** des Lernleitfadens
 - Lernende sehen das Material **nicht** – sie sehen nur
   [`ae-raumklima-bootcamp`](https://github.com/HeiligerG/ae-raumklima-bootcamp).
 
-## Inhalte (geplant)
+## Inhalte
 
 - **Präsentationen** für jeden Tag (1–3): Skripte zum Vortragen.
 - **Auswahl-Kurzpräsentationen** für Tag 4 (mehrere Slots à 10–15 min).

@@ -40,7 +40,7 @@ Funktion schreiben und aufrufen.
 > **Funktion** und **Aufruf**.
 >
 > Eine Variable ist ein Name für einen Wert. Beispiel:
-> `const apiBase = 'http://localhost:3000';`
+> `const apiBase = 'http://<host>:8080/api/v1';`
 >
 > `const` heisst: bleibt gleich. Es gibt auch `let` – das
 > kann sich ändern.
@@ -98,7 +98,7 @@ Text mit `textContent` ändern.
 > Wir können Elemente **finden** und **verändern** mit
 > JavaScript. Das wichtigste Werkzeug ist
 > `document.getElementById`. Wir geben eine ID – zum Beispiel
-> `'temp-card'` – und kriegen das Element zurück.
+> `'temp-value'` – und kriegen das Wertelement zurück.
 >
 > [kurze Pause]
 >
@@ -112,12 +112,13 @@ Text mit `textContent` ändern.
 **Code** (im Live-Coding Snippet 2.1):
 
 ```javascript
-const element = document.getElementById('temp-card');
+const element = document.getElementById('temp-value');
 element.textContent = '23.4 °C';
 ```
 
 **Probier es aus**: Auf der gerade laufenden App wechselt der
-Text in der Temperatur-Karte auf `23.4 °C`.
+Wert in der Temperatur-Karte auf `23.4 °C`. Überschrift und
+übrige Kindelemente bleiben erhalten, weil wir nicht `temp-card` überschreiben.
 
 **Die goldene Regel**:
 
@@ -166,6 +167,8 @@ herauspicken.
 > Die brauchen wir oft."
 
 **Code** (im Live-Coding Snippet 3.1) – in der Konsole:
+
+Isoliertes flaches Grundlagenbeispiel, nicht das Projektformat:
 
 ```javascript
 const text = '{"temperature":23.4,"humidity":42}';
@@ -218,7 +221,7 @@ von einem Server laden.
 ```javascript
 async function getBundles(serial) {
   try {
-    const url = 'http://localhost:3000/sensors/' + serial + '/readings';
+    const url = 'http://<host>:8080/api/v1/sensors/' + serial + '/readings';
     const response = await fetch(url);
     if (!response.ok) throw new Error('API ' + response.status);
     const data = await response.json();
@@ -233,10 +236,15 @@ async function getBundles(serial) {
 **Probier es aus**: in der App: Funktion aufrufen, Console
 zeigt die empfangenen Daten oder eine Warnung.
 
+`<host>` ist Hostname/IP der gewählten Plattform. Oben steht eine
+vollständige Endpunkt-URL; die API-Basis allein endet bei `/api/v1`.
+Dieses isolierte Fetch-Beispiel liefert im Fehlerfall `[]`;
+der Datei-Fallback gehört zum separaten Hauptprojekt.
+
 **Überleitung**:
 
 > "Wir können jetzt Daten holen. Aber wie zeigen wir dem
-> Nutzer, ob die Luft gut oder schlecht ist? Mit
+> Nutzer, welchen Temperaturstatus R1 liefert? Mit
 > **Statuslogik**."
 
 ---
@@ -248,16 +256,17 @@ ableiten (gut / kritisch / schlecht).
 
 **Sag es so**:
 
-> "Heute zeigen wir der Nutzerin, ob die Luft **gut**,
-> **kritisch** oder **schlecht** ist. Wir brauchen
+> "Heute zeigen wir der Nutzerin den **Temperaturstatus**:
+> **gut**, **kritisch** oder **schlecht**. Keine Gesamtbewertung
+> der Luftqualität und kein Feuchtestatus. Wir brauchen
 > **Schwellenwerte**.
 >
 > [ans Tafel / Beamer]
 >
-> Aus der **EDB** (unserer internen Vorgabe):
+> Aus dem abgestimmten **Bootcampmodell R1**, von EDB dokumentiert:
 >
-> - **gut**: 20 – 26 °C
-> - **kritisch**: 18 – 20 oder 26 – 28 °C
+> - **gut**: 20 bis 26 °C einschliesslich
+> - **kritisch**: 18 bis unter 20 oder über 26 bis 28 °C
 > - **schlecht**: unter 18 oder über 28 °C
 >
 > [kurze Pause]

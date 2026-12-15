@@ -11,11 +11,13 @@ baut **alleine** eine funktionierende Web-App.
 
 Du verwaltest zusätzlich:
 
-- **Die gemeinsame Infrastruktur** (SuvaSense-Backend, WLAN-AP,
-  Sensoren) für die Live-Integration.
-- **Joint-Sessions** mit dem PE-Team (Schnittstellen klären,
-  Live-Integration) – diese sind **terminliche Veranstaltungen**,
-  kein Team-Work.
+- **Die Zielwahl für die Live-Integration**: PE baut seine
+  Lernplattform; eine Trainer-Referenz bleibt davon getrennt.
+  Vor U3 Umgebung, API-Adresse, Seriennummer, Quelle und
+  Betriebsansprechperson festhalten. Referenzerfolg ist kein PE-Nachweis.
+- **Übergaben mit PE/EDB** im bestehenden Rahmen: U2 übergibt
+  MQTT-Nachricht und Quelle an EDB/AE-Trainer; U3 ergänzt den
+  nachgewiesenen DB-/API-Weg. Keine zusätzlichen AE-Pflichtsessions.
 - **Den Notfall-Backstop** (wenn etwas crasht, bist du die
   Hotline).
 
@@ -58,8 +60,8 @@ Du verwaltest zusätzlich:
 - [ ] Git ist installiert.
 - [ ] **Jede/r hat einen eigenen Fork** des Codebase-Repos.
 - [ ] Lernende können committen und pushen.
-- [ ] (ab Tag 3) **SuvaSense-Stack läuft zentral** (Trainer-Box).
-      URL und Demo-Seriennummer sind bereit.
+- [ ] (ab Tag 3) **Zielplattform gewählt** (PE-Lernplattform oder
+      getrennte Referenz). URL, Demo-Serial und Zuständigkeit sind bereit.
 
 ### Lernfortschritt (Einzelperson!)
 
@@ -156,7 +158,8 @@ abgestempelt.** Jede/r arbeitet im eigenen Tempo.
 - [ ] Beamer funktioniert.
 - [ ] WLAN läuft.
 - [ ] Laptops der Lernenden sind im WLAN.
-- [ ] SuvaSense-Stack läuft (ab Tag 3, Trainer-Box).
+- [ ] Gewählte SuvaSense-Plattform ist erreichbar (ab Tag 3);
+      Betrieb mit PE-Trainer abgestimmt, keine parallele Betriebsanleitung.
 - [ ] Theorie-Folien bereit (oder Link zur Doku).
 - [ ] Tagesplan im Kopf.
 - [ ] GitHub erreichbar (Lernende forken und pushen).

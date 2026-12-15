@@ -43,7 +43,10 @@ Wir gehen die häufigsten Fehlerquellen durch.
 > 3. **Edge-Cases probieren**:
 >    - Sensor wechseln?
 >    - Browser-Refresh?
->    - Offline-Modus togglen?
+>    - Nur API-Anfragen blockieren oder temporär falsche
+>      API-Basisadresse setzen? Live Server und Datei erreichbar
+>      lassen, nach Live-Lauf und frisch ohne Sensorliste prüfen;
+>      danach Blockierung entfernen bzw. Originaladresse wiederherstellen.
 >    - Mit sehr kleinem Wert / sehr grossem Wert testen?
 > 4. **Verschiedene Sensoren anschauen**: sieht es überall
 >    gleich aus?"
@@ -177,40 +180,43 @@ header {
 ```javascript
 let refreshTimer = null;
 
-function startAutoRefresh(serial, intervalMs = 30000) {
+function startAutoRefresh(intervalMs = 30000) {
   return setInterval(() => {
-    getBundles(serial).then(items => {
-      showCurrent(items);
-      renderHistory(items);
-      showStatus(items);
-    });
+    loadAndRender(select.value);
   }, intervalMs);
 }
 ```
 
-Im Event-Handler:
+Den bestehenden `change`-Handler aus Tag 3 **ersetzen**, nicht
+einen zweiten ergänzen. `loadAndRender` aus Tag 3 beibehalten;
+es sperrt während des gesamten Abrufs inklusive Fallback und
+gibt die Auswahl in `finally` auch bei Fehlern frei:
 
 ```javascript
-select.addEventListener('change', () => {
-  const serial = select.value;
-  if (!serial) return;
+select.addEventListener('change', async () => {
+  if (!select.value || select.disabled) return;
 
   if (refreshTimer) clearInterval(refreshTimer);
 
-  getBundles(serial).then(items => {
-    showCurrent(items);
-    renderHistory(items);
-    showStatus(items);
-    refreshTimer = startAutoRefresh(serial);
-  });
+  await loadAndRender(select.value);
+  refreshTimer = startAutoRefresh();
 });
+```
+
+Die Startaufrufe von Tag 3 einmal behalten. Danach einmal starten:
+
+```javascript
+refreshTimer = startAutoRefresh();
 ```
 
 ### Trainer sagt
 
 > "`setInterval` ruft die Funktion alle 30 Sekunden auf.
 > Beim Sensor-Wechsel stoppen wir den alten Timer mit
-> `clearInterval`. Sonst laufen mehrere parallel."
+> `clearInterval`. Sonst laufen mehrere parallel. Der Timer liest
+> jedes Mal die aktuelle Auswahl; nach einem Datei-Fallback also
+> den Demo-/Dateieintrag. Der Guard in `loadAndRender` überspringt
+> Ticks während des Ladens, statt überlappende Antworten zu erzeugen."
 
 ### Andeutungen
 

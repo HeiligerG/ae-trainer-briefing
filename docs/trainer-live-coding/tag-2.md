@@ -128,7 +128,7 @@ const MAX_KRITISCH = 28;
 
 ### Datei
 
-`app/script.js` (ergänzen).
+`app/script.js` (vorhandene Funktionen aus Tag 1 prüfen, nicht doppelt anlegen).
 
 ### Was der Trainer tippt
 
@@ -182,6 +182,32 @@ async function getBundles(serial) {
   }
 }
 ```
+
+Vorher die `app/data.json` aus dem Lernenden-Projekt Tag 2
+anlegen oder prüfen: ein Objekt mit `items`, darin Bundles mit
+`recorded_at` und `readings.bme680.temp_c`/`hum_pct`. Zum Beispiel:
+
+```json
+{
+  "items": [
+    {
+      "recorded_at": "2024-01-01T08:30:00Z",
+      "readings": { "bme680": { "temp_c": 23.4, "hum_pct": 42.0 } }
+    },
+    {
+      "recorded_at": "2024-01-01T08:25:00Z",
+      "readings": { "bme680": { "temp_c": 22.9, "hum_pct": 43.1 } }
+    },
+    {
+      "recorded_at": "2024-01-01T08:20:00Z",
+      "readings": { "bme680": { "temp_c": 17.5, "hum_pct": 48.0 } }
+    }
+  ]
+}
+```
+
+Das sind die Beispieldaten für `DEMO-001`. Datei und API haben
+denselben Aufbau; beide Ladepfade geben direkt `data.items` zurück.
 
 ### Trainer sagt
 
@@ -258,18 +284,18 @@ function renderHistory(items) {
 
   items.forEach(item => {
     const li = document.createElement('li');
-    li.textContent = item.timestamp + '  ' + item.temperature + ' °C';
+    li.textContent = item.recorded_at + '  ' + item.readings.bme680.temp_c + ' °C';
     list.appendChild(li);
   });
 }
 
 function showCurrent(items) {
-  updateTemp(items[0].temperature);
-  updateHum(items[0].humidity);
+  updateTemp(items[0].readings.bme680.temp_c);
+  updateHum(items[0].readings.bme680.hum_pct);
 }
 
 function showStatus(items) {
-  const status = tempStatus(items[0].temperature);
+  const status = tempStatus(items[0].readings.bme680.temp_c);
   const el = document.getElementById('temp-status');
 
   el.textContent = status;
@@ -284,6 +310,10 @@ function showStatus(items) {
 > `replaceChildren` und baut sie neu auf. `showCurrent`
 > schreibt die aktuellen Werte. `showStatus` setzt Text
 > und Klasse."
+
+> "Die Punkte in `readings.bme680.temp_c` folgen den
+> verschachtelten Objekten bis zum Temperaturwert. Nur die
+> Feldzugriffe ändern sich; die Temperatur-Statusfunktion bleibt gleich."
 
 ### Andeutungen
 
@@ -301,7 +331,10 @@ function showStatus(items) {
 
 ### Datei
 
-`app/script.js` (am Ende).
+`app/script.js` (am Ende). Die beiden `addHistory(...)`-Aufrufe
+aus Tag 1 entfernen; allfällige gespeicherte
+`updateTemp(...)`-/`updateHum(...)`-Beispielaufrufe ebenfalls.
+Nur den folgenden Haupt-Aufruf behalten.
 
 ### Was der Trainer tippt
 
@@ -354,15 +387,12 @@ getBundles('DEMO-001').then(items => {
 
 > "Wer hat Fragen zur Tag-2-Lösung?
 >
-> Wer den Status auch für die Luftfeuchtigkeit haben will:
-> das ist Stretch, optional.
->
 > Morgen: API richtig anbinden, Sensor-Dropdown, Fallback
 > aktiv testen."
 
 ## Zusammenfassung Tag 2
 
-- `script.js` ist nicht mehr leer.
+- `script.js` erweitert die Werte- und Verlaufsfunktionen aus Tag 1.
 - Daten kommen aus `data.json` (Fallback, weil API noch
   nicht da ist).
 - Status, Verlauf funktionieren.

@@ -33,12 +33,12 @@ Daten der Server zurückgibt.
 >
 > Beispiel:
 >
-> `GET http://localhost:3000/sensors/abc-123/readings?page=1&page_size=10`
+> `GET http://<host>:8080/api/v1/sensors/abc-123/readings?page=1&page_size=10`
 >
 > So liest du die URL:
 >
 > - `GET` – HTTP-Methode. Wir **holen** Daten.
-> - `http://localhost:3000` – Basis-URL des Servers.
+> - `http://<host>:8080/api/v1` – API-Basisadresse der gewählten Plattform.
 > - `/sensors/abc-123/readings` – Pfad. Sensor mit ID `abc-123`.
 > - `?page=1&page_size=10` – Query-Parameter. Seite 1, 10 Einträge.
 >
@@ -55,16 +55,20 @@ Beamer geschrieben):
 {
   "page": 1,
   "page_size": 10,
-  "total": 42,
   "items": [
     {
-      "timestamp": "2024-01-01T08:30:00Z",
-      "temperature": 23.4,
-      "humidity": 42.0
+      "recorded_at": "2024-01-01T08:30:00Z",
+      "readings": { "bme680": { "temp_c": 23.4, "hum_pct": 42.0 } }
     }
   ]
 }
 ```
+
+Der gezeigte Antwortauszug verwendet dieselben Messwertfelder
+wie `app/data.json`: `recorded_at` und `readings.bme680.temp_c`/`hum_pct`.
+`<host>` ist die Plattformadresse vom Trainer, nicht `localhost`
+auf dem Lernenden-Laptop. Die volle URL ergänzt die API-Basis um
+Sensorpfad und Query-Parameter.
 
 **Häufige Frage**:
 
@@ -126,8 +130,8 @@ async function getBundles(serial) {
   } catch (apiError) {
     console.warn('API nicht erreichbar, fallback auf data.json:', apiError);
     const response = await fetch('data.json');
-    const items = await response.json();
-    return items;
+    const data = await response.json();
+    return data.items;
   }
 }
 ```
@@ -138,7 +142,8 @@ async function getBundles(serial) {
 > Block: API-Aufruf. Wenn irgendwas schiefgeht – Netzwerk,
 > Fehler-Code – werfen wir einen Fehler. JavaScript springt
 > in den `catch`. Im `catch` rufen wir `data.json` auf und
-> geben die zurück."
+> geben `data.items` zurück – genau wie im API-Pfad. Datei
+> und API verwenden denselben verschachtelten Bundle-Aufbau."
 
 **Überleitung**:
 
@@ -164,7 +169,7 @@ async function getBundles(serial) {
 >
 > ```html
 > <select id=\"sensor-select\">
->   <option value=\"abc-123\">Büro 3.04</option>
+>   <option value=\"abc-123\">abc-123</option>
 > </select>
 > ```
 >
@@ -235,6 +240,11 @@ sinnvoll reagieren.
 > Ursache für 'es funktioniert einfach nicht'."
 
 **Code** (im Live-Coding Snippet 4.1):
+
+Isoliertes UI-Beispiel: Vor einem Aufruf muss das in Snippet 5.1
+gezeigte `<p id="loading" hidden>Wird geladen …</p>` vorhanden sein.
+Der kumulative Pflichtpfad nutzt die vorhandenen Renderfunktionen
+ohne zusätzliche Lade-UI (siehe Abschluss-Live-Coding).
 
 ```javascript
 async function loadData(serial) {
@@ -327,7 +337,8 @@ verbunden wird und was du brauchst.
 >
 > Wenn das Backend **nicht** läuft, holt der Fallback die
 > Daten aus `data.json`. Ihr könnt die App also auch ohne
-> Backend entwickeln und testen – einfach ohne Strom.
+> Backend entwickeln und testen, solange lokaler Live Server
+> und `data.json` erreichbar bleiben.
 >
 > [Hinweis auf Stretch-Features]
 >
